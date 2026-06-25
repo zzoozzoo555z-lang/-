@@ -20,552 +20,643 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-        body { background-color: var(--bg); color: #333; overflow-x: hidden; }
+        body { background-color: var(--bg); color: #333; overflow-x: hidden; min-height: 100vh; }
 
-        /* الإيموشنات المتساقطة */
+        /* ===== إيموشنات متساقطة ===== */
         .emoji-shower {
-            position: fixed;
-            top: -30px;
-            pointer-events: none;
-            z-index: 9999;
-            animation: fall linear forwards;
-            user-select: none;
+            position: fixed; top: -30px; pointer-events: none;
+            z-index: 9999; animation: fall linear forwards; user-select: none;
         }
-        @keyframes fall {
-            to { transform: translateY(110vh) rotate(360deg); }
-        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
 
-        /* شاشة الافتتاح */
-        .welcome-screen {
-            background: linear-gradient(rgba(27,67,50,0.95), rgba(45,106,79,0.95));
+        /* ===== الشاشة الرئيسية (home) ===== */
+        #home-screen { display: block; }
+
+        .welcome-header {
+            background: linear-gradient(rgba(27,67,50,0.97), rgba(45,106,79,0.95));
             color: white;
             text-align: center;
-            padding: 40px 20px;
-            border-bottom: 5px solid var(--accent);
+            padding: 35px 20px 30px;
+            border-bottom: 4px solid var(--accent);
         }
         .ziad-photo-container {
-            margin: 20px auto;
-            width: 200px;
-            height: 200px;
+            margin: 16px auto;
+            width: 170px; height: 170px;
             border-radius: 50%;
             border: 4px solid var(--accent);
             overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.35);
             background: rgba(255,255,255,0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: flex; align-items: center; justify-content: center;
         }
-        .ziad-photo-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .ziad-photo-container .photo-fallback {
-            font-size: 5rem;
-            opacity: 0.7;
-        }
-        .ziad-title { font-family: 'Amiri', serif; font-size: 2rem; color: var(--accent); margin-top: 10px; }
+        .ziad-photo-container img { width: 100%; height: 100%; object-fit: cover; }
+        .ziad-photo-container .photo-fallback { font-size: 5rem; opacity: 0.7; }
+        .ziad-title { font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--accent); margin-top: 10px; line-height: 1.7; }
 
-        /* زر التثبيت */
         #pwa-install-btn {
             display: none;
-            background: var(--accent);
-            color: #000;
-            font-weight: bold;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 25px;
-            cursor: pointer;
-            margin: 15px auto 0;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            font-size: 1rem;
+            background: var(--accent); color: #000; font-weight: bold;
+            border: none; padding: 11px 22px; border-radius: 25px;
+            cursor: pointer; margin: 12px auto 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2); font-size: 1rem;
         }
 
-        /* الحاوية والشبكة */
-        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
-        .main-grid {
+        /* ===== شبكة الأيقونات ===== */
+        .icons-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            padding: 28px 20px;
+            max-width: 520px;
+            margin: 0 auto;
         }
-        .section-card {
+        .icon-card {
             background: var(--card-bg);
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            border: 1px solid #e2d9c2;
-            transition: 0.3s;
+            border-radius: 18px;
+            border: 1.5px solid #e2d9c2;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 22px 10px 18px;
+            cursor: pointer;
+            transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
-        .section-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-        .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; color: var(--primary); }
-        .card-header i { font-size: 1.8rem; color: var(--accent); }
-        .card-header h2 { font-size: 1.4rem; }
-
-        .app-box { max-height: 350px; overflow-y: auto; padding-right: 5px; }
-
-        /* مواقيت الصلاة */
-        .prayer-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 9px 12px;
-            border-bottom: 1px solid #eee;
-            border-radius: 5px;
-            transition: background 0.2s;
+        .icon-card:hover, .icon-card:active {
+            transform: scale(0.96);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            border-color: var(--accent);
         }
-        .prayer-row.active {
-            background: #e8f5e9;
-            font-weight: bold;
-            color: var(--primary);
-            border: 1px solid #a5d6a7;
-        }
+        .icon-card i { font-size: 2.3rem; color: var(--primary); margin-bottom: 10px; }
+        .icon-card span { font-size: 0.78rem; color: #555; text-align: center; font-weight: 600; line-height: 1.4; }
 
-        /* المصحف */
-        .quran-view select, .audio-view select {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 12px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
+        /* ===== شاشات الأقسام ===== */
+        .section-screen {
+            display: none;
+            min-height: 100vh;
+            background: var(--bg);
+            animation: slideIn 0.25s ease;
+        }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+
+        .section-topbar {
+            background: linear-gradient(to left, var(--primary), var(--secondary));
+            color: white;
+            display: flex; align-items: center;
+            padding: 14px 18px;
+            gap: 14px;
+            position: sticky; top: 0; z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .back-btn {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white; border-radius: 10px;
+            padding: 7px 14px; cursor: pointer;
+            font-size: 0.95rem; transition: background 0.2s;
             font-family: 'Cairo', sans-serif;
         }
-        .quran-text-display {
-            font-family: 'Amiri', serif;
-            font-size: 1.5rem;
-            line-height: 2.4;
-            text-align: justify;
-            background: #fffdf9;
-            padding: 15px;
+        .back-btn:hover { background: rgba(255,255,255,0.25); }
+        .section-topbar h2 { font-size: 1.15rem; flex: 1; }
+        .section-topbar i { font-size: 1.4rem; color: var(--accent); }
+
+        .section-body { padding: 22px 18px; max-width: 700px; margin: 0 auto; }
+
+        /* ===== مواقيت الصلاة ===== */
+        .prayer-row {
+            display: flex; justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid #eee;
             border-radius: 8px;
-            border: 1px solid #f0e6cc;
+            transition: background 0.2s;
+            font-size: 1.05rem;
+        }
+        .prayer-row.active {
+            background: #e8f5e9; font-weight: bold;
+            color: var(--primary); border: 1.5px solid #a5d6a7;
+        }
+        .prayer-next-label {
+            display: inline-block; font-size: 0.78rem;
+            background: var(--accent); color: #000;
+            border-radius: 10px; padding: 1px 8px; margin-right: 6px; vertical-align: middle;
         }
 
-        /* السبحة */
-        .tasbih-area { text-align: center; padding: 20px 0; }
-        .tasbih-count { font-size: 3rem; font-weight: bold; color: var(--primary); margin-bottom: 15px; }
-        .tasbih-zikr-label {
-            font-size: 0.95rem;
-            color: var(--secondary);
-            margin-bottom: 10px;
-            min-height: 24px;
+        /* ===== المصحف ===== */
+        .quran-select {
+            width: 100%; padding: 11px;
+            margin-bottom: 14px; border-radius: 8px;
+            border: 1.5px solid #ccc; font-family: 'Cairo', sans-serif;
+            font-size: 1rem; background: white;
         }
+        .quran-text-display {
+            font-family: 'Amiri', serif; font-size: 1.5rem;
+            line-height: 2.5; text-align: justify;
+            background: #fffdf9; padding: 18px;
+            border-radius: 10px; border: 1px solid #f0e6cc;
+            min-height: 200px; max-height: 60vh; overflow-y: auto;
+        }
+
+        /* ===== القرآن المسموع ===== */
+        .audio-select {
+            width: 100%; padding: 11px;
+            margin-bottom: 14px; border-radius: 8px;
+            border: 1.5px solid #ccc; font-family: 'Cairo', sans-serif;
+            font-size: 1rem; background: white;
+        }
+        .play-btn {
+            width: 100%; padding: 13px;
+            background: var(--primary); color: white;
+            border: none; border-radius: 10px;
+            cursor: pointer; font-family: 'Cairo', sans-serif;
+            font-size: 1.05rem; font-weight: 600;
+            transition: background 0.2s; margin-bottom: 12px;
+        }
+        .play-btn:hover { background: var(--secondary); }
+        #main-audio-player { width: 100%; border-radius: 8px; }
+
+        /* ===== أدعية وأحاديث ===== */
+        .dua-item {
+            background: #fffdf5;
+            border-right: 4px solid var(--accent);
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+
+        /* ===== السبحة ===== */
+        .tasbih-area { text-align: center; padding: 10px 0; }
+        .tasbih-count { font-size: 4rem; font-weight: bold; color: var(--primary); margin: 18px 0; }
+        .tasbih-zikr-label { font-size: 1rem; color: var(--secondary); margin-bottom: 12px; min-height: 28px; font-family: 'Amiri', serif; font-size: 1.3rem; }
         .tasbih-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            font-size: 1.5rem;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            background: var(--primary); color: white; border: none;
+            width: 95px; height: 95px; border-radius: 50%;
+            font-size: 2rem; cursor: pointer;
+            box-shadow: 0 6px 18px rgba(27,67,50,0.3);
             transition: transform 0.1s;
         }
-        .tasbih-btn:active { transform: scale(0.93); }
+        .tasbih-btn:active { transform: scale(0.91); }
         .reset-btn {
-            margin-top: 12px;
-            display: block;
-            width: 100%;
-            background: none;
-            border: none;
-            color: #c0392b;
-            cursor: pointer;
-            font-size: 0.95rem;
+            margin-top: 14px; display: block; width: 100%;
+            background: none; border: 1px solid #c0392b;
+            color: #c0392b; cursor: pointer;
+            font-size: 0.95rem; border-radius: 8px; padding: 9px;
+            font-family: 'Cairo', sans-serif;
+        }
+        .tasbih-select {
+            width: 100%; padding: 10px;
+            margin-bottom: 16px; border-radius: 8px;
+            border: 1.5px solid #ccc; font-family: 'Cairo', sans-serif;
+            font-size: 1rem; background: white;
         }
 
-        /* واتساب */
+        /* ===== واتساب ===== */
         .whatsapp-float {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            background-color: #25d366;
-            color: white;
-            border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            box-shadow: 2px 2px 10px rgba(0,0,0,0.25);
-            z-index: 1000;
-            text-decoration: none;
-            transition: 0.3s;
+            position: fixed; bottom: 20px; left: 20px;
+            background-color: #25d366; color: white;
+            border-radius: 50%; width: 58px; height: 58px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px;
+            box-shadow: 2px 2px 12px rgba(0,0,0,0.25);
+            z-index: 1000; text-decoration: none; transition: 0.3s;
         }
         .whatsapp-float:hover { transform: scale(1.1); }
 
-        @media (max-width: 600px) {
-            .ziad-title { font-size: 1.4rem; }
-            .main-grid { grid-template-columns: 1fr; }
+        /* ===== رسالة الدعاء ===== */
+        .dua-banner {
+            background: linear-gradient(135deg, #fff8e1, #fffde7);
+            border: 1.5px solid var(--accent);
+            border-radius: 12px; padding: 15px 18px;
+            text-align: center; font-size: 1.05rem;
+            font-weight: 600; margin-bottom: 18px;
+            color: #5d4037; line-height: 1.7;
+        }
+
+        @media (max-width: 400px) {
+            .icons-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 20px 14px; }
+            .icon-card { padding: 16px 6px 13px; }
+            .icon-card i { font-size: 1.9rem; }
+            .icon-card span { font-size: 0.72rem; }
         }
     </style>
 </head>
 <body>
 
-    <div class="welcome-screen">
-        <h2 style="font-family: 'Amiri'; font-size: 2.3rem;">فِي الجَنَّةِ وَنَعِيمِهَا يَا زِيَاد 🤍</h2>
+<!-- ===== الشاشة الرئيسية ===== -->
+<div id="home-screen">
+    <div class="welcome-header">
+        <h2 style="font-family:'Amiri',serif; font-size:2rem;">فِي الجَنَّةِ وَنَعِيمِهَا يَا زِيَاد 🤍</h2>
         <div class="ziad-photo-container">
             <img src="1000043244.jpg" alt="زياد خالد رحمه الله"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
             <span class="photo-fallback" style="display:none;">🤍</span>
         </div>
-        <p class="ziad-title">صدقة جارية على روح المغفور له بإذن الله: زِيَاد خَالِد</p>
-        <button id="pwa-install-btn"><i class="fa-solid fa-download"></i> تثبيت التطبيق على جهازك</button>
+        <p class="ziad-title">صدقة جارية على روح المغفور له بإذن الله<br>زِيَاد خَالِد</p>
+        <button id="pwa-install-btn"><i class="fa-solid fa-download"></i> تثبيت التطبيق</button>
     </div>
 
-    <div class="container">
-        <div class="main-grid">
-
-            <!-- 1. مواقيت الصلاة -->
-            <div class="section-card">
-                <div class="card-header">
-                    <i class="fa-solid fa-clock"></i>
-                    <h2>مواقيت الصلاة (تلقائي)</h2>
-                </div>
-                <div class="app-box" id="prayer-list">
-                    <p style="text-align:center;color:#666;">جاري جلب المواقيت...</p>
-                </div>
-            </div>
-
-            <!-- 2. المصحف بالرسم العثماني -->
-            <div class="section-card">
-                <div class="card-header">
-                    <i class="fa-solid fa-book-open"></i>
-                    <h2>المصحف بالرسم العثماني كَامِلًا</h2>
-                </div>
-                <div class="quran-view">
-                    <select id="surah-select" onchange="loadSurah(this.value)"></select>
-                    <div class="app-box quran-text-display" id="quran-container">
-                        اختر السورة لعرض الآيات بالخط العثماني المعتمد...
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3. القرآن المسموع -->
-            <div class="section-card">
-                <div class="card-header">
-                    <i class="fa-solid fa-volume-high"></i>
-                    <h2>القرآن المسموع (أصوات الشيوخ كاملة)</h2>
-                </div>
-                <div class="audio-view">
-                    <select id="reciter-select" onchange="updateAudioSurahNames()"></select>
-                    <select id="audio-surah-select"></select>
-                    <button onclick="playAudio()" style="width:100%; margin-top:8px; padding:10px; background:var(--primary); color:white; border:none; border-radius:8px; cursor:pointer; font-family:'Cairo',sans-serif; font-size:1rem;">▶ تشغيل السورة</button>
-                    <audio id="main-audio-player" controls style="width: 100%; margin-top: 10px;"></audio>
-                </div>
-            </div>
-
-            <!-- 4. دعاء الموتى -->
-            <div class="section-card">
-                <div class="card-header">
-                    <i class="fa-solid fa-hands-praying"></i>
-                    <h2>دعاء الموتى كامل</h2>
-                </div>
-                <div style="background: #fff3cd; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-weight: bold; border-right: 4px solid #ffc107; text-align: center; font-size: 1.05rem;">
-                    اللّٰهم اغفر لزياد خالد واجعله من أهل الفردوس الأعلى 🤲
-                </div>
-                <div class="app-box" id="dead-prayers" style="font-size: 1.1rem; line-height: 1.9;"></div>
-            </div>
-
-            <!-- 5. الأحاديث النبوية -->
-            <div class="section-card">
-                <div class="card-header">
-                    <i class="fa-solid fa-scroll"></i>
-                    <h2>الأحاديث الدينية كاملة</h2>
-                </div>
-                <div class="app-box" id="hadith-box" style="font-size: 1.1rem; line-height: 1.9;"></div>
-            </div>
-
-            <!-- 6. السبحة الإلكترونية -->
-            <div class="section-card">
-                <div class="card-header">
-                    <i class="fa-solid fa-calculator"></i>
-                    <h2>السبحة الإلكترونية والصلاة على النبي</h2>
-                </div>
-                <div class="tasbih-area">
-                    <select id="zikr-type" style="width:100%; padding:8px; margin-bottom:12px; border-radius:5px; border:1px solid #ccc;" onchange="updateZikrLabel()">
-                        <option value="اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ">ﷺ الصلاة والسلام على رسول الله</option>
-                        <option value="سُبْحَانَ اللَّهِ وَبِحَمْدِهِ">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</option>
-                        <option value="أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</option>
-                        <option value="لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</option>
-                    </select>
-                    <div class="tasbih-zikr-label" id="zikr-display">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</div>
-                    <div class="tasbih-count" id="counter-num">0</div>
-                    <button class="tasbih-btn" onclick="countUp()"><i class="fa-solid fa-fingerprint"></i></button>
-                    <button class="reset-btn" onclick="resetCount()">↺ إعادة ضبط العداد</button>
-                </div>
-            </div>
-
+    <div class="icons-grid">
+        <div class="icon-card" onclick="openSection('prayer-screen')">
+            <i class="fa-solid fa-mosque"></i>
+            <span>مواقيت الصلاة</span>
+        </div>
+        <div class="icon-card" onclick="openSection('quran-screen')">
+            <i class="fa-solid fa-book-open"></i>
+            <span>المصحف الكريم</span>
+        </div>
+        <div class="icon-card" onclick="openSection('audio-screen')">
+            <i class="fa-solid fa-headphones"></i>
+            <span>قرآن مسموع</span>
+        </div>
+        <div class="icon-card" onclick="openSection('dua-screen')">
+            <i class="fa-solid fa-hands-praying"></i>
+            <span>دعاء الموتى</span>
+        </div>
+        <div class="icon-card" onclick="openSection('hadith-screen')">
+            <i class="fa-solid fa-scroll"></i>
+            <span>أحاديث نبوية</span>
+        </div>
+        <div class="icon-card" onclick="openSection('tasbih-screen')">
+            <i class="fa-solid fa-infinity"></i>
+            <span>السبحة الإلكترونية</span>
         </div>
     </div>
+</div>
 
-    <a href="https://wa.me/201117632401?text=السلام%20عليكم%20بخصوص%20تطبيق%20صدقة%20زياد%20خالد" class="whatsapp-float" target="_blank">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
+<!-- ===== 1. مواقيت الصلاة ===== -->
+<div class="section-screen" id="prayer-screen">
+    <div class="section-topbar">
+        <button class="back-btn" onclick="goHome()">← رجوع</button>
+        <h2>مواقيت الصلاة – الجيزة</h2>
+        <i class="fa-solid fa-mosque"></i>
+    </div>
+    <div class="section-body">
+        <div id="prayer-list">
+            <p style="text-align:center;color:#666;padding:30px;">⏳ جاري جلب المواقيت...</p>
+        </div>
+        <p style="text-align:center;color:#999;font-size:0.85rem;margin-top:18px;">
+            <i class="fa-solid fa-location-dot"></i> الجيزة، مصر — يتجدد تلقائياً
+        </p>
+    </div>
+</div>
 
-    <script>
-        // ============================
-        // 1. مواقيت الصلاة (تلقائية مع تحديد الصلاة الحالية)
-        // ============================
-        const prayerNames = {
-            Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر',
-            Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء'
-        };
+<!-- ===== 2. المصحف ===== -->
+<div class="section-screen" id="quran-screen">
+    <div class="section-topbar">
+        <button class="back-btn" onclick="goHome()">← رجوع</button>
+        <h2>المصحف بالرسم العثماني</h2>
+        <i class="fa-solid fa-book-open"></i>
+    </div>
+    <div class="section-body">
+        <select class="quran-select" id="surah-select" onchange="loadSurah(this.value)">
+            <option>⏳ جاري تحميل السور...</option>
+        </select>
+        <div class="quran-text-display" id="quran-container">
+            اختر السورة لعرض الآيات بالخط العثماني المعتمد...
+        </div>
+    </div>
+</div>
 
-        function getCurrentPrayer(timings) {
-            const now = new Date();
-            const nowMinutes = now.getHours() * 60 + now.getMinutes();
-            const order = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-            let active = 'Isha';
-            for (let i = 0; i < order.length; i++) {
-                const timeStr = timings[order[i]].split(' ')[0]; // إزالة أي suffix زيادة
-                const [h, m] = timeStr.split(':').map(Number);
-                if (nowMinutes >= h * 60 + m) active = order[i];
-                else break;
-            }
-            return active;
-        }
+<!-- ===== 3. القرآن المسموع ===== -->
+<div class="section-screen" id="audio-screen">
+    <div class="section-topbar">
+        <button class="back-btn" onclick="goHome()">← رجوع</button>
+        <h2>قرآن مسموع – أصوات الشيوخ</h2>
+        <i class="fa-solid fa-headphones"></i>
+    </div>
+    <div class="section-body">
+        <label style="display:block;margin-bottom:6px;font-weight:600;color:var(--primary);">اختر الشيخ:</label>
+        <select class="audio-select" id="reciter-select">
+            <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (مرتّل)</option>
+            <option value="ar.abdulbasitmujawwad">عبد الباسط عبد الصمد (مجوّد)</option>
+            <option value="ar.alafasy">مشاري بن راشد العفاسي</option>
+            <option value="ar.husary">محمود خليل الحصري</option>
+            <option value="ar.minshawi">محمد صديق المنشاوي</option>
+            <option value="ar.shaatree">أبو بكر الشاطري</option>
+            <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
+            <option value="ar.saoodshuraym">سعود الشريم</option>
+        </select>
 
-        async function fetchPrayers() {
-            try {
-                const res = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5');
-                const data = await res.json();
-                const timings = data.data.timings;
-                const activePrayer = getCurrentPrayer(timings);
-                const order = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-                const html = order.map(key => `
-                    <div class="prayer-row ${key === activePrayer ? 'active' : ''}">
-                        <span>${prayerNames[key]}</span>
-                        <span>${timings[key].split(' ')[0]}</span>
-                    </div>
-                `).join('');
-                document.getElementById('prayer-list').innerHTML = html;
-            } catch (e) {
-                document.getElementById('prayer-list').innerHTML = "<p style='color:red;text-align:center'>يرجى الاتصال بالإنترنت لعرض مواقيت الصلاة.</p>";
-            }
-        }
+        <label style="display:block;margin-bottom:6px;font-weight:600;color:var(--primary);">اختر السورة:</label>
+        <select class="audio-select" id="audio-surah-select">
+            <option>⏳ جاري تحميل السور...</option>
+        </select>
 
-        // ============================
-        // 2. المصحف بالرسم العثماني
-        // ============================
-        let surahNames = [];
+        <button class="play-btn" onclick="playAudio()">
+            <i class="fa-solid fa-play"></i> تشغيل السورة
+        </button>
+        <audio id="main-audio-player" controls style="width:100%;border-radius:10px;"></audio>
+        <p style="text-align:center;color:#888;font-size:0.82rem;margin-top:10px;">
+            اضغط تشغيل بعد اختيار الشيخ والسورة
+        </p>
+    </div>
+</div>
 
-        async function initQuran() {
-            const select = document.getElementById('surah-select');
-            try {
-                const res = await fetch('https://api.alquran.cloud/v1/surah');
-                const data = await res.json();
-                surahNames = data.data.map(s => s.name);
-                data.data.forEach(surah => {
-                    const opt = document.createElement('option');
-                    opt.value = surah.number;
-                    opt.innerText = `${surah.number}. ${surah.name} — ${surah.englishName}`;
-                    select.appendChild(opt);
-                });
-                loadSurah(1);
-            } catch(e) {
-                document.getElementById('quran-container').innerText = "تعذّر تحميل قائمة السور، تأكد من الاتصال بالإنترنت.";
-            }
-        }
+<!-- ===== 4. دعاء الموتى ===== -->
+<div class="section-screen" id="dua-screen">
+    <div class="section-topbar">
+        <button class="back-btn" onclick="goHome()">← رجوع</button>
+        <h2>دعاء الموتى</h2>
+        <i class="fa-solid fa-hands-praying"></i>
+    </div>
+    <div class="section-body">
+        <div class="dua-banner">
+            🤲 اللّٰهم اغفر لزياد خالد واجعله من أهل الفردوس الأعلى
+        </div>
+        <div id="dead-prayers"></div>
+    </div>
+</div>
 
-        async function loadSurah(num) {
-            const container = document.getElementById('quran-container');
-            container.innerText = "جاري تحميل الآيات...";
-            try {
-                const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
-                const data = await res.json();
-                const fullText = data.data.ayahs.map(a => `${a.text} ﴿${a.numberInSurah}﴾`).join("  ");
-                container.innerHTML = fullText;
-            } catch(e) {
-                container.innerText = "حدث خطأ أثناء تحميل السورة.";
-            }
-        }
+<!-- ===== 5. الأحاديث النبوية ===== -->
+<div class="section-screen" id="hadith-screen">
+    <div class="section-topbar">
+        <button class="back-btn" onclick="goHome()">← رجوع</button>
+        <h2>أحاديث نبوية شريفة</h2>
+        <i class="fa-solid fa-scroll"></i>
+    </div>
+    <div class="section-body">
+        <div id="hadith-box"></div>
+    </div>
+</div>
 
-        // ============================
-        // 3. القرآن المسموع
-        // ============================
-        const recitersData = [
-            { id: "Abdul_Basit_Abdul_Samad_Mujawwad_64kbps", name: "عبد الباسط عبد الصمد (مجوّد)" },
-            { id: "Mishari_Alafasy",                          name: "مشاري بن راشد العفاسي" },
-            { id: "Mahmoud_Khalil_Al-Husary_32kbps",          name: "محمود خليل الحصري" },
-            { id: "Saood_shuraym_64kbps",                     name: "سعود الشريم" },
-            { id: "MaherAlMuaiqly",                           name: "ماهر المعيقلي" }
-        ];
+<!-- ===== 6. السبحة ===== -->
+<div class="section-screen" id="tasbih-screen">
+    <div class="section-topbar">
+        <button class="back-btn" onclick="goHome()">← رجوع</button>
+        <h2>السبحة الإلكترونية</h2>
+        <i class="fa-solid fa-infinity"></i>
+    </div>
+    <div class="section-body">
+        <div class="tasbih-area">
+            <select class="tasbih-select" id="zikr-type" onchange="updateZikrLabel()">
+                <option value="اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ">ﷺ الصلاة على رسول الله</option>
+                <option value="سُبْحَانَ اللَّهِ وَبِحَمْدِهِ">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</option>
+                <option value="سُبْحَانَ اللَّهِ الْعَظِيمِ">سُبْحَانَ اللَّهِ الْعَظِيمِ</option>
+                <option value="أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</option>
+                <option value="لَا إِلَهَ إِلَّا اللَّهُ">لَا إِلَهَ إِلَّا اللَّهُ</option>
+                <option value="لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</option>
+            </select>
+            <div class="tasbih-zikr-label" id="zikr-display">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</div>
+            <div class="tasbih-count" id="counter-num">0</div>
+            <button class="tasbih-btn" onclick="countUp()"><i class="fa-solid fa-fingerprint"></i></button>
+            <div style="margin-top:10px;color:#888;font-size:0.88rem;">اضغط للتسبيح</div>
+            <button class="reset-btn" onclick="resetCount()">↺ إعادة ضبط العداد</button>
+        </div>
+    </div>
+</div>
 
-        function initAudio() {
-            const reciterSelect = document.getElementById('reciter-select');
-            recitersData.forEach(r => {
-                const opt = document.createElement('option');
-                opt.value = r.id;
-                opt.innerText = r.name;
-                reciterSelect.appendChild(opt);
+<!-- ===== واتساب ===== -->
+<a href="https://wa.me/201117632401?text=السلام%20عليكم%20بخصوص%20تطبيق%20صدقة%20زياد%20خالد"
+   class="whatsapp-float" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+// ===== التنقل بين الشاشات =====
+function openSection(id) {
+    document.getElementById('home-screen').style.display = 'none';
+    document.querySelectorAll('.section-screen').forEach(s => s.style.display = 'none');
+    const screen = document.getElementById(id);
+    screen.style.display = 'block';
+    window.scrollTo(0, 0);
+}
+function goHome() {
+    document.querySelectorAll('.section-screen').forEach(s => s.style.display = 'none');
+    document.getElementById('home-screen').style.display = 'block';
+    window.scrollTo(0, 0);
+}
+
+// ===== مواقيت الصلاة (الجيزة) =====
+const prayerNames = {
+    Fajr: 'الفجر', Sunrise: 'الشروق', Dhuhr: 'الظهر',
+    Asr: 'العصر', Maghrib: 'المغرب', Isha: 'العشاء'
+};
+const prayerIcons = {
+    Fajr: '🌙', Sunrise: '🌅', Dhuhr: '☀️',
+    Asr: '🌤️', Maghrib: '🌇', Isha: '🌃'
+};
+
+function getCurrentPrayer(timings) {
+    const now = new Date();
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const order = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+    let active = 'Isha';
+    for (let i = 0; i < order.length; i++) {
+        const [h, m] = timings[order[i]].split(':').map(Number);
+        if (nowMin >= h * 60 + m) active = order[i];
+        else break;
+    }
+    return active;
+}
+
+async function fetchPrayers() {
+    try {
+        // استخدام الجيزة مباشرة (30.0131, 31.2089)
+        const res = await fetch('https://api.aladhan.com/v1/timings?latitude=30.0131&longitude=31.2089&method=5');
+        const data = await res.json();
+        const timings = data.data.timings;
+        const activePrayer = getCurrentPrayer(timings);
+        const order = ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+        const html = order.map(key => `
+            <div class="prayer-row ${key === activePrayer ? 'active' : ''}">
+                <span>${prayerIcons[key]} ${prayerNames[key]}
+                    ${key === activePrayer ? '<span class="prayer-next-label">الآن</span>' : ''}
+                </span>
+                <span style="font-size:1.1rem;font-weight:600;">${timings[key].split(' ')[0]}</span>
+            </div>
+        `).join('');
+        document.getElementById('prayer-list').innerHTML = html;
+    } catch(e) {
+        document.getElementById('prayer-list').innerHTML =
+            "<p style='color:red;text-align:center;padding:20px'>يرجى الاتصال بالإنترنت لعرض مواقيت الصلاة.</p>";
+    }
+}
+
+// ===== المصحف بالرسم العثماني =====
+let surahNames = [];
+
+async function initQuran() {
+    const select = document.getElementById('surah-select');
+    try {
+        const res = await fetch('https://api.alquran.cloud/v1/surah');
+        const data = await res.json();
+        surahNames = data.data.map(s => s.name);
+        select.innerHTML = '';
+        data.data.forEach(surah => {
+            const opt = document.createElement('option');
+            opt.value = surah.number;
+            opt.innerText = `${surah.number}. ${surah.name} — ${surah.englishName}`;
+            select.appendChild(opt);
+        });
+        // تحديث قائمة السور في قسم الصوت
+        buildAudioSurahList();
+    } catch(e) {
+        select.innerHTML = '<option>تعذّر التحميل — تأكد من الاتصال</option>';
+    }
+}
+
+async function loadSurah(num) {
+    const container = document.getElementById('quran-container');
+    container.innerText = "⏳ جاري تحميل الآيات...";
+    try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
+        const data = await res.json();
+        const fullText = data.data.ayahs.map(a => `${a.text} ﴿${a.numberInSurah}﴾`).join("  ");
+        container.innerHTML = fullText;
+        container.scrollTop = 0;
+    } catch(e) {
+        container.innerText = "حدث خطأ أثناء تحميل السورة.";
+    }
+}
+
+// ===== القرآن المسموع =====
+// نستخدم API alquran.cloud الذي يدعم قرّاء متعددين بصوت حقيقي
+// كل قارئ له edition في الـ API
+
+const reciterEditions = {
+    'ar.abdulbasitmurattal': { folder: 'AbdulSamad_64kbps', label: 'عبد الباسط (مرتّل)' },
+    'ar.abdulbasitmujawwad': { folder: 'Abdul_Basit_Abdul_Samad_Mujawwad_64kbps', label: 'عبد الباسط (مجوّد)' },
+    'ar.alafasy':            { folder: 'Alafasy_64kbps', label: 'العفاسي' },
+    'ar.husary':             { folder: 'Husary_64kbps', label: 'الحصري' },
+    'ar.minshawi':           { folder: 'Minshawy_Murattal_128kbps', label: 'المنشاوي' },
+    'ar.shaatree':           { folder: 'Abu_Bakr_Ash-Shaatree_128kbps', label: 'الشاطري' },
+    'ar.mahermuaiqly':       { folder: 'MaherAlMuaiqly128kbps', label: 'ماهر المعيقلي' },
+    'ar.saoodshuraym':       { folder: 'Saood_shuraym_64kbps', label: 'سعود الشريم' },
+};
+
+function buildAudioSurahList() {
+    const select = document.getElementById('audio-surah-select');
+    select.innerHTML = '';
+    for (let i = 1; i <= 114; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i).padStart(3, '0');
+        opt.innerText = surahNames.length >= i ? `${i}. ${surahNames[i-1]}` : `سورة رقم ${i}`;
+        select.appendChild(opt);
+    }
+}
+
+async function playAudio() {
+    const reciterKey = document.getElementById('reciter-select').value;
+    const surahNum   = document.getElementById('audio-surah-select').value;
+    const player     = document.getElementById('main-audio-player');
+
+    const folder = reciterEditions[reciterKey]?.folder || 'Alafasy_64kbps';
+    // رابط everyayah.com يقدم الملفات كاملة بشكل موثوق
+    const url = `https://www.everyayah.com/data/${folder}/${surahNum}.mp3`;
+
+    player.src = url;
+    player.load();
+    try {
+        await player.play();
+    } catch(e) {
+        // المستخدم لم يتفاعل — الصوت سيبدأ بعد الضغط على play في المشغّل
+    }
+}
+
+// ===== أدعية الموتى =====
+const deadPrayersArray = [
+    "اللهم اغفر لزياد خالد وارحمه وعافه واعف عنه وأكرم نزله ووسع مدخله واغسله بالماء والثلج والبرد ونقّه من الذنوب والخطايا كما ينقى الثوب الأبيض من الدنس.",
+    "اللهم أبدله داراً خيراً من داره وأهلاً خيراً من أهله، وأدخله الجنة وأعذه من عذاب القبر ومن عذاب النار.",
+    "اللهم إن كان محسناً فزد في حسناته وإن كان مسيئاً فتجاوز عن سيئاته يا أرحم الراحمين.",
+    "اللهم يمّن كتابه ويسّر حسابه وثبّت على الصراط أقدامه واجعل قبره روضة من رياض الجنة.",
+    "اللهم ارحم جميع موتى المسلمين والمسلمات، وأجرِ ثواب هذه الصدقة الجارية في ميزان حسناتهم جميعاً يا رب العالمين.",
+    "اللهم اجعل قبره روضة من رياض الجنة ولا تجعله حفرة من حفر النار، وألحقه بالصالحين والشهداء والصديقين.",
+    "اللهم بلّغه أعلى درجات الجنة، ونوّر قبره ووسّعه، وأنسه في وحدته، وارحمه برحمتك يا أرحم الراحمين."
+];
+document.getElementById('dead-prayers').innerHTML = deadPrayersArray
+    .map(p => `<div class="dua-item">🤲 ${p}</div>`).join('');
+
+// ===== الأحاديث النبوية =====
+const hadithsArray = [
+    "قال ﷺ: (إِذَا مَاتَ الإنْسَانُ انْقَطَعَ عنْه عَمَلُهُ إِلَّا مِن ثَلَاثَةٍ: إِلَّا مِن صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ). — رواه مسلم",
+    "قال ﷺ: (مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا). — رواه مسلم",
+    "قال ﷺ: (كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ). — متفق عليه",
+    "قال ﷺ: (الدُّعَاءُ لِلْمَيِّتِ بَعْدَ مَوْتِهِ مِن أَعْظَمِ مَا يَنْفَعُهُ). — رواه ابن ماجه",
+    "قال ﷺ: (مَا مِنْ مُسْلِمٍ يَمُوتُ فَيَقُومُ عَلَى جَنَازَتِهِ أَرْبَعُونَ رَجُلًا لَا يُشْرِكُونَ بِاللَّهِ شَيْئًا إِلَّا شَفَّعَهُمُ اللَّهُ فِيهِ). — رواه مسلم",
+    "قال ﷺ: (أَكْثِرُوا مِنْ ذِكْرِ هَاذِمِ اللَّذَّاتِ، يَعْنِي الْمَوْتَ). — رواه الترمذي",
+    "قال ﷺ: (إِنَّ الْمَيِّتَ يُعَذَّبُ بِبُكَاءِ أَهْلِهِ عَلَيْهِ، فَاسْتَغْفِرُوا لَهُ وَادْعُوا لَهُ بِالرَّحْمَةِ). — رواه البخاري"
+];
+document.getElementById('hadith-box').innerHTML = hadithsArray
+    .map(h => `<div class="dua-item" style="border-right-color:var(--primary);">📜 ${h}</div>`).join('');
+
+// ===== السبحة =====
+let count = 0;
+function updateZikrLabel() {
+    document.getElementById('zikr-display').innerText = document.getElementById('zikr-type').value;
+    resetCount();
+}
+function countUp() { count++; document.getElementById('counter-num').innerText = count; }
+function resetCount() { count = 0; document.getElementById('counter-num').innerText = 0; }
+
+// ===== الإيموشنات =====
+const emojis = ['⭐', '🌙', '✨', '🤲', '🕌', '🌹'];
+function createEmoji() {
+    const el = document.createElement('div');
+    el.className = 'emoji-shower';
+    el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = (Math.random() * 98) + 'vw';
+    const dur = (Math.random() * 3 + 2.5).toFixed(1);
+    el.style.animationDuration = dur + 's';
+    el.style.fontSize = (Math.random() * 16 + 13) + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), parseFloat(dur) * 1000 + 200);
+}
+setInterval(createEmoji, 400);
+
+// ===== PWA =====
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('pwa-install-btn').style.display = 'block';
+});
+document.getElementById('pwa-install-btn').addEventListener('click', async () => {
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') deferredPrompt = null;
+    } else {
+        alert("لتثبيت التطبيق: اضغط على قائمة المتصفح (⋮) ثم اختر 'إضافة إلى الشاشة الرئيسية'.");
+    }
+});
+
+// ===== التشغيل =====
+window.onload = function () {
+    fetchPrayers();
+    initQuran();
+    updateZikrLabel();
+
+    const manifestData = {
+        name: "صدقة جارية على روح زياد خالد",
+        short_name: "صدقة زياد",
+        start_url: "./", display: "standalone",
+        background_color: "#fdfbf7", theme_color: "#1b4332",
+        lang: "ar", dir: "rtl",
+        icons: [
+            { src: "https://via.placeholder.com/192/1b4332/d4af37?text=Z", sizes: "192x192", type: "image/png" },
+            { src: "https://via.placeholder.com/512/1b4332/d4af37?text=Z", sizes: "512x512", type: "image/png" }
+        ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+
+    if ('serviceWorker' in navigator) {
+        const swCode = `
+            self.addEventListener('install', e => self.skipWaiting());
+            self.addEventListener('activate', e => self.clients.claim());
+            self.addEventListener('fetch', e => {
+                e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
             });
-            buildAudioSurahList();
-        }
-
-        function buildAudioSurahList() {
-            const select = document.getElementById('audio-surah-select');
-            select.innerHTML = '';
-            for (let i = 1; i <= 114; i++) {
-                const opt = document.createElement('option');
-                opt.value = String(i).padStart(3, '0');
-                // نستخدم اسم السورة إن كان محمّلاً وإلا الرقم
-                opt.innerText = surahNames.length >= i ? `${i}. ${surahNames[i-1]}` : `سورة رقم ${i}`;
-                select.appendChild(opt);
-            }
-        }
-
-        function updateAudioSurahNames() {
-            // تحديث الأسماء بعد تحميل القائمة
-            buildAudioSurahList();
-        }
-
-        function playAudio() {
-            const reciter = document.getElementById('reciter-select').value;
-            const surah   = document.getElementById('audio-surah-select').value;
-            const player  = document.getElementById('main-audio-player');
-            player.src = `https://www.everyayah.com/data/${reciter}/${surah}.mp3`;
-            player.play().catch(() => {});
-        }
-
-        // ============================
-        // 4. أدعية الموتى
-        // ============================
-        const deadPrayersArray = [
-            "اللهم اغفر لزياد خالد وارحمه وعافه واعف عنه وأكرم نزله ووسع مدخله واغسله بالماء والثلج والبرد ونقّه من الذنوب والخطايا كما ينقى الثوب الأبيض من الدنس.",
-            "اللهم أبدله داراً خيراً من داره وأهلاً خيراً من أهله، وأدخله الجنة وأعذه من عذاب القبر ومن عذاب النار.",
-            "اللهم إن كان محسناً فزد في حسناته وإن كان مسيئاً فتجاوز عن سيئاته يا أرحم الراحمين.",
-            "اللهم يمّن كتابه ويسّر حسابه وثبّت على الصراط أقدامه واجعل قبره روضة من رياض الجنة.",
-            "اللهم ارحم جميع موتى المسلمين والمسلمات، وأجرِ ثواب هذه الصدقة الجارية في ميزان حسناتهم جميعاً يا رب العالمين."
-        ];
-        document.getElementById('dead-prayers').innerHTML = deadPrayersArray
-            .map(p => `<p style="margin-bottom:14px; border-bottom:1px dashed #ddd; padding-bottom:8px;">• ${p}</p>`)
-            .join('');
-
-        // ============================
-        // 5. الأحاديث النبوية
-        // ============================
-        const hadithsArray = [
-            "قال ﷺ: (إِذَا مَاتَ الإنْسَانُ انْقَطَعَ عنْه عَمَلُهُ إِلَّا مِن ثَلَاثَةٍ: إِلَّا مِن صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ). — رواه مسلم",
-            "قال ﷺ: (مَنْ صَلَّى عَلَيَّ صَلَاةً صَلَّى اللَّهُ عَلَيْهِ بِهَا عَشْرًا). — رواه مسلم",
-            "قال ﷺ: (كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ). — متفق عليه",
-            "قال ﷺ: (الدُّعَاءُ لِلْمَيِّتِ بَعْدَ مَوْتِهِ مِن أَعْظَمِ مَا يَنْفَعُهُ). — رواه ابن ماجه",
-            "قال ﷺ: (إِنَّ اللَّهَ لاَ يَنَامُ وَلاَ يَنْبَغِي لَهُ أَنْ يَنَامَ، يَخْفِضُ الْقِسْطَ وَيَرْفَعُهُ، يُرْفَعُ إِلَيْهِ عَمَلُ اللَّيْلِ قَبْلَ عَمَلِ النَّهَارِ). — رواه مسلم"
-        ];
-        document.getElementById('hadith-box').innerHTML = hadithsArray
-            .map(h => `<p style="margin-bottom:14px; border-bottom:1px dashed #ddd; padding-bottom:8px; color:#444;">${h}</p>`)
-            .join('');
-
-        // ============================
-        // 6. السبحة
-        // ============================
-        let count = 0;
-
-        function updateZikrLabel() {
-            const val = document.getElementById('zikr-type').value;
-            document.getElementById('zikr-display').innerText = val;
-            resetCount();
-        }
-
-        function countUp() {
-            count++;
-            document.getElementById('counter-num').innerText = count;
-        }
-        function resetCount() {
-            count = 0;
-            document.getElementById('counter-num').innerText = 0;
-        }
-
-        // ============================
-        // 7. الإيموشنات المتساقطة
-        // ============================
-        const emojis = ['⭐', '🌙', '✨', '🤲', '🕌'];
-        function createEmoji() {
-            const el = document.createElement('div');
-            el.className = 'emoji-shower';
-            el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-            el.style.left = (Math.random() * 98) + 'vw';
-            const dur = (Math.random() * 3 + 2.5).toFixed(1);
-            el.style.animationDuration = dur + 's';
-            el.style.fontSize = (Math.random() * 18 + 14) + 'px';
-            document.body.appendChild(el);
-            setTimeout(() => el.remove(), parseFloat(dur) * 1000 + 200);
-        }
-        setInterval(createEmoji, 350);
-
-        // ============================
-        // 8. PWA Install
-        // ============================
-        let deferredPrompt;
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            document.getElementById('pwa-install-btn').style.display = 'block';
-        });
-        document.getElementById('pwa-install-btn').addEventListener('click', async () => {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                const { outcome } = await deferredPrompt.userChoice;
-                if (outcome === 'accepted') deferredPrompt = null;
-            } else {
-                alert("لتثبيت هذا التطبيق: اضغط على قائمة المتصفح (⋮) ثم اختر 'إضافة إلى الشاشة الرئيسية'.");
-            }
-        });
-
-        // ============================
-        // تشغيل كل شيء
-        // ============================
-        window.onload = function () {
-            fetchPrayers();
-            initQuran();
-            initAudio();
-            updateZikrLabel();
-
-            // ============================
-            // PWA: manifest inline + service worker inline
-            // ============================
-            // 1) حقن manifest كـ blob بدون ملف خارجي
-            const manifestData = {
-                name: "صدقة جارية على روح زياد خالد",
-                short_name: "صدقة زياد",
-                description: "تطبيق صدقة جارية يتضمن مواقيت الصلاة والمصحف والذكر",
-                start_url: "./",
-                display: "standalone",
-                background_color: "#fdfbf7",
-                theme_color: "#1b4332",
-                lang: "ar",
-                dir: "rtl",
-                icons: [
-                    { src: "https://via.placeholder.com/192/1b4332/d4af37?text=Z", sizes: "192x192", type: "image/png" },
-                    { src: "https://via.placeholder.com/512/1b4332/d4af37?text=Z", sizes: "512x512", type: "image/png" }
-                ]
-            };
-            const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
-            const manifestURL = URL.createObjectURL(manifestBlob);
-            const manifestLink = document.createElement('link');
-            manifestLink.rel = 'manifest';
-            manifestLink.href = manifestURL;
-            document.head.appendChild(manifestLink);
-
-            // 2) تسجيل Service Worker من blob بدون ملف خارجي
-            if ('serviceWorker' in navigator) {
-                const swCode = `
-                    const CACHE = 'ziad-sadaqa-v1';
-                    self.addEventListener('install', e => {
-                        self.skipWaiting();
-                    });
-                    self.addEventListener('activate', e => {
-                        self.clients.claim();
-                    });
-                    self.addEventListener('fetch', e => {
-                        e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-                    });
-                `;
-                const swBlob = new Blob([swCode], { type: 'application/javascript' });
-                const swURL = URL.createObjectURL(swBlob);
-                navigator.serviceWorker.register(swURL, { scope: './' }).catch(() => {});
-            }
-        };
-    </script>
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob), { scope: './' }).catch(() => {});
+    }
+};
+</script>
 </body>
 </html>
